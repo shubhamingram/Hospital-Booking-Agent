@@ -1,0 +1,48 @@
+openapi: 3.0.0
+info:
+  title: Hospital Room Availability API
+  version: 1.0.0
+  description: API for checking hospital room availability
+
+paths:
+  /getRoomAvailability/{date}:
+    get:
+      summary: Get hospital room availability summary
+      description: Returns summary of all hospital room types and their availability for a given date
+      operationId: getHospitalRoomAvailability
+      parameters:
+        - name: date
+          in: path
+          description: "Date of room availability (format: DD-MM-YYYY)"
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Hospital room availability details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  generalWard:
+                    type: integer
+                    description: Number of available General Ward rooms
+                  semiPrivateRoom:
+                    type: integer
+                    description: Number of available Semi-Private rooms
+                  privateRoom:
+                    type: integer
+                    description: Number of available Private rooms
+                  deluxeRoom:
+                    type: integer
+                    description: Number of available Deluxe rooms
+                  suiteRoom:
+                    type: integer
+                    description: Number of available Suite rooms
+                example:
+                  generalWard: 10
+                  semiPrivateRoom: 6
+                  privateRoom: 4
+                  deluxeRoom: 2
+                  suiteRoom: 1

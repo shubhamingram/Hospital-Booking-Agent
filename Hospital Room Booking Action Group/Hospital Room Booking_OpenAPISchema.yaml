@@ -1,0 +1,59 @@
+openapi: 3.0.0
+info:
+  title: Hospital Room Booking API
+  version: 1.0.0
+  description: API for booking hospital rooms with patient details, check-in date, room type, and number of nights
+
+paths:
+  /bookHospitalRoom:
+    post:
+      summary: API to book a hospital room
+      description: Book a hospital room with patientName, checkInDate, roomType, and numberOfNights
+      operationId: bookHospitalRoom
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                patientName:
+                  type: string
+                  description: "Name of the patient"
+                checkInDate:
+                  type: string
+                  description: "Date of room check-in (format: DD-MM-YYYY)"
+                roomType:
+                  type: string
+                  description: "Type of hospital room (General Ward, Semi-Private Room, Private Room, Deluxe Room, Suite Room)"
+                numberOfNights:
+                  type: integer
+                  description: "Number of nights the patient will stay"
+              required:
+                - patientName
+                - checkInDate
+                - roomType
+                - numberOfNights
+      responses:
+        "200":
+          description: Booking confirmed, returns the booking ID
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  bookingID:
+                    type: string
+                    description: "Unique ID of the confirmed booking"
+        "400":
+          description: "Bad request. One or more required fields are missing or invalid"
+        "404":
+          description: "No rooms available for the requested date and room type"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: "Error message when no rooms are available"
